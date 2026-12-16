@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rent-roll
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: rent-roll
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - configmap.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - pdb.yaml
+# The booking-api-secrets Secret is not part of the base. Create it from
+# secret.example.yaml (or kubectl create secret) per environment.

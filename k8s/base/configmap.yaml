@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: booking-api-config
+  labels:
+    app.kubernetes.io/name: booking-api
+data:
+  NODE_ENV: "production"
+  PORT: "4000"
+  # "mock" keeps the demo behaviour. Set to "stripe" once STRIPE_SECRET_KEY and
+  # STRIPE_WEBHOOK_SECRET are in the booking-api-secrets Secret.
+  PAYMENTS_MODE: "mock"
+  PAYMENTS_CURRENCY: "usd"
+  METRICS_NAMESPACE: "RentRoll"
+  METRICS_SERVICE: "booking-api"
+  METRICS_ENVIRONMENT: "dev"
+  # EMF listener of the CloudWatch agent run by the amazon-cloudwatch-observability add-on.
+  EMF_AGENT_ENDPOINT: "tcp://cloudwatch-agent.amazon-cloudwatch.svc.cluster.local:25888"

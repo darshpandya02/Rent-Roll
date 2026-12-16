@@ -1,0 +1,33 @@
+# EKS dev environment. Fill the placeholders from `terraform output` in
+# infra/terraform/envs/dev (see README, "Cloud deployment").
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rent-roll
+resources:
+  - ../../base
+images:
+  - name: rent-roll-booking-api
+    newName: ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/rent-roll-dev/booking-api # terraform output ecr_repository_url
+    newTag: "0.1.0"
+patches:
+  - target:
+      kind: ServiceAccount
+      name: booking-api
+    patch: |-
+      - op: replace
+        path: /metadata/annotations/eks.amazonaws.com~1role-arn
+        value: arn:aws:iam::ACCOUNT_ID:role/rent-roll-dev-booking-api # terraform output booking_api_irsa_role_arn
+  # HTTPS on the ALB once an ACM certificate exists for the domain.
+  - target:
+      kind: Ingress
+      name: booking-api
+    patch: |-
+      - op: add
+        path: /metadata/annotations/alb.ingress.kubernetes.io~1listen-ports
+        value: '[{"HTTP": 80}, {"HTTPS": 443}]'
+      - op: add
+        path: /metadata/annotations/alb.ingress.kubernetes.io~1ssl-redirect
+        value: "443"
+      - op: add
+        path: /metadata/annotations/alb.ingress.kubernetes.io~1certificate-arn
+        value: arn:aws:acm:us-east-1:ACCOUNT_ID:certificate/CERTIFICATE_ID

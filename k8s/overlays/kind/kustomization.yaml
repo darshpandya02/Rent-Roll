@@ -1,0 +1,51 @@
+# Local cluster: the image is loaded with `kind load docker-image`, Mongo runs
+# in-cluster, and the secrets below are throwaway local values, not real ones.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rent-roll
+resources:
+  - ../../base
+  - mongo.yaml
+images:
+  - name: rent-roll-booking-api
+    newName: rent-roll-booking-api
+    newTag: dev
+secretGenerator:
+  - name: booking-api-secrets
+    options:
+      disableNameSuffixHash: true
+    literals:
+      - MONGODB_URI=mongodb://mongo.rent-roll.svc.cluster.local:27017/rentroll
+      - JWT_SECRET=kind-local-only-not-a-real-secret
+      - STRIPE_WEBHOOK_SECRET=whsec_kind_local_test_secret
+patches:
+  - target:
+      kind: Deployment
+      name: booking-api
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: booking-api
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 1
+  - target:
+      kind: ServiceAccount
+      name: booking-api
+    patch: |-
+      - op: remove
+        path: /metadata/annotations
+  # No CloudWatch agent in kind: metrics only go to stdout.
+  - target:
+      kind: ConfigMap
+      name: booking-api-config
+    patch: |-
+      - op: remove
+        path: /data/EMF_AGENT_ENDPOINT
+      - op: replace
+        path: /data/METRICS_ENVIRONMENT
+        value: kind
