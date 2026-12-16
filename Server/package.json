@@ -13,7 +13,8 @@
     "dev": "concurrently\"npm run server\"\"npm run client\"",
     "start": "node server.js",
     "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm install --prefix client && npm run build --prefix client",
-    "test": "MONGOMS_VERSION=7.0.14 node --test tests/*.test.js"
+    "test": "MONGOMS_VERSION=7.0.14 METRICS_DISABLED=true node --test tests/*.test.js",
+    "webhooks:consistency": "MONGOMS_VERSION=7.0.14 node scripts/webhook-consistency.js"
   },
   "repository": {
     "type": "git",
@@ -36,7 +37,7 @@
     "nanoid": "^5.0.4",
     "nodemon": "^2.0.22",
     "shortid": "^2.2.16",
-    "stripe": "^8.194.0",
+    "stripe": "^23.3.0",
     "uuid": "^8.3.2"
   },
   "devDependencies": {

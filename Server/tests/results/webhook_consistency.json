@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "generatedAt": "2026-12-16T16:32:31.823Z",
+  "note": "Stripe-shaped events signed locally with a test webhook secret via stripe.webhooks.generateTestHeaderString and POSTed to the real webhook endpoint. PaymentIntent ids were minted locally; no Stripe account or Stripe test mode was used.",
+  "environment": {
+    "node": "v26.5.0",
+    "stripeNode": "23.3.0",
+    "database": "mongodb-memory-server (in-memory MongoDB)"
+  },
+  "seed": 20231101,
+  "concurrency": 12,
+  "totals": {
+    "transactions": 280,
+    "uniqueEvents": 460,
+    "webhookRequests": 700,
+    "acceptedDeliveries": 640,
+    "duplicateDeliveries": 180,
+    "outOfOrderTransactions": 80,
+    "signatureRejections": 20,
+    "inProgressRetries": 40,
+    "mismatches": 0
+  },
+  "finalStates": {
+    "confirmed": 120,
+    "payment_failed": 20,
+    "cancelled": 40,
+    "refunded": 80,
+    "pending_payment": 20
+  },
+  "scenarios": {
+    "succeeded": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "confirmed"
+    },
+    "succeeded_duplicates": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "confirmed"
+    },
+    "succeeded_concurrent_duplicates": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "confirmed"
+    },
+    "failed": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "payment_failed"
+    },
+    "failed_then_retry_succeeded": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "confirmed"
+    },
+    "retry_succeeded_before_failed": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "confirmed"
+    },
+    "failed_twice_then_cancelled": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "cancelled"
+    },
+    "cancelled_before_failed": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "cancelled"
+    },
+    "refunded": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "refunded"
+    },
+    "refund_before_succeeded": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "refunded"
+    },
+    "refund_with_duplicates": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "refunded"
+    },
+    "failed_retry_refunded_shuffled": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "refunded"
+    },
+    "bad_signature_then_valid": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "confirmed"
+    },
+    "abandoned_checkout": {
+      "transactions": 20,
+      "passed": 20,
+      "expected": "pending_payment"
+    }
+  },
+  "globalChecks": {
+    "every_event_recorded_once": true,
+    "no_event_left_processing": true,
+    "deliveries_match_processed_store": true,
+    "bookings_created_metric_matches": true,
+    "payments_succeeded_metric_matches": true,
+    "payments_failed_metric_matches": true,
+    "refunded_metric_matches": true,
+    "cancelled_metric_matches": true,
+    "duplicate_metric_matches": true,
+    "signature_rejected_metric_matches": true
+  },
+  "metrics": {
+    "BookingsCreated": 280,
+    "PaymentsSucceeded": 160,
+    "PaymentsFailed": 60,
+    "BookingsRefunded": 80,
+    "BookingsCancelled": 40,
+    "WebhookDuplicates": 180,
+    "WebhookSignatureRejected": 20,
+    "webhookLatencyMs": {
+      "p50": 116.41,
+      "p95": 378.59,
+      "p99": 528.04,
+      "samples": 640
+    }
+  },
+  "durationMs": 31062,
+  "mismatches": []
+}

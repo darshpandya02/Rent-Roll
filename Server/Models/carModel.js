@@ -11,6 +11,8 @@ const carSchema = new mongoose.Schema(
       {
         from: { type: String, required: true },
         to: { type: String, required: true },
+        // Set for slots held by a booking, so a failed or refunded payment can release it.
+        booking: { type: String },
       },
     ],
 
