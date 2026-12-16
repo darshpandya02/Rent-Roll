@@ -5,3 +5,11 @@ Server/.env
 .vercel
 .env*
 Client/build/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
