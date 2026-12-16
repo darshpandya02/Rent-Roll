@@ -1,0 +1,8 @@
+# cp terraform.tfvars.example terraform.tfvars
+aws_region                   = "us-east-1"
+environment                  = "dev"
+endpoint_public_access_cidrs = ["203.0.113.10/32"] # your IP
+node_instance_types          = ["t3.medium"]
+node_desired_size            = 2
+single_nat_gateway           = true
+alarm_email                  = ""
